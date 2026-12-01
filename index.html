@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>품태권도 11월 오늘의 수련</title>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>품태권도 12월 오늘의 수련</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -341,6 +341,9 @@ a.vbtn{text-decoration:none}
 
 /* ===== 밝은 배경 (11월 v2) — 세이지 그린 ===== */
 body.th-a{--bg:#f2f6ec;--bg2:#dbe7cd;--bl1:#e6eedb;--bl2:#cfdec0;--bl3:#e9c46a;--acc:#5d7a3a;--acc-d:#3f5a25;--card:#ffffff;--medbg:#e3eed8;--edge:#e9f0e0}
+/* 12월 후보: b 겨울 하늘 · c 크리스마스 크림·와인 */
+body.th-b{--bg:#eef4f9;--bg2:#d5e4f0;--bl1:#e1ebf4;--bl2:#c6d9e9;--bl3:#f2c14e;--acc:#2f6690;--acc-d:#1b4365;--card:#ffffff;--medbg:#e0eaf3;--edge:#e6eef6}
+body.th-c{--bg:#faf5ee;--bg2:#f1e3d3;--bl1:#f5ebdf;--bl2:#e9d4bf;--bl3:#d9a02b;--acc:#9b2f3a;--acc-d:#6b1f28;--card:#ffffff;--medbg:#f3e8dc;--edge:#f5ede3}
 body[class*="th-"]{background:var(--edge)}
 body[class*="th-"] .slide{background:var(--bg)}
 body[class*="th-"] .b1{background:var(--bl1)} body[class*="th-"] .b2{background:var(--bl2)} body[class*="th-"] .b3{background:var(--bl3);opacity:.45}
@@ -382,6 +385,25 @@ body[class*="th-"] #bar .on,body[class*="th-"] #bar .grpbtn{background:var(--acc
 body[class*="th-"] #bar a{background:var(--bg2)!important;color:var(--ink)!important}
 body[class*="th-"] #bar .sep{background:rgba(0,0,0,.12)}
 body[class*="th-"] #pos,body[class*="th-"] #track,body[class*="th-"] #savest{color:var(--muted)}
+
+/* ===== 12월 초등부 급별 수련 (유급자 · 1품 · 2품 이상이 한 장에) ===== */
+.s-trk h2{font-size:150px!important}
+.s-trk .tracks{position:absolute;left:110px;right:110px;top:410px;bottom:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:30px;z-index:3}
+.tcol{background:var(--card,#fff);border-radius:32px;padding:30px 34px;display:flex;flex-direction:column;gap:18px;box-shadow:0 10px 0 rgba(60,50,40,.08);animation:rise .5s both}
+.tcol:nth-child(2){animation-delay:.1s}.tcol:nth-child(3){animation-delay:.2s}
+.lv{align-self:flex-start;font:700 34px/1 var(--f-body);color:#fff;border-radius:999px;padding:13px 26px}
+.lv0{background:#d99a12}.lv1{background:var(--red)}.lv2{background:var(--ink)}
+.tcol .tn{font:400 72px/1.08 var(--f-display);word-break:keep-all;text-wrap:balance}
+.tcol .th{font:700 32px/1.45 var(--f-body);color:var(--muted);flex:1;white-space:pre-line}
+.tcol .tb{display:flex;flex-wrap:wrap;gap:10px}
+.tcol .vbtn,.tcol .btn{font-size:24px;padding:14px 20px}
+.s-mtx .title{position:absolute;left:110px;top:120px;font:400 104px/1 var(--f-display)}
+.s-mtx .title span{color:var(--acc,var(--olive))}
+.mtx{position:absolute;left:110px;right:110px;top:270px;bottom:60px;display:grid;grid-template-columns:330px repeat(3,1fr);grid-auto-rows:1fr;gap:14px;z-index:2}
+.mtx>div{word-break:keep-all;background:var(--card,#fff);border-radius:22px;display:flex;align-items:center;padding:0 28px;font:400 50px/1.1 var(--f-display)}
+.mtx .mh{background:transparent;padding:0;justify-content:center}
+.mtx .mh .lv{align-self:center;font-size:38px}
+.mtx .mr{background:var(--acc,var(--olive));color:#fff;font-size:42px;white-space:nowrap;justify-content:center;text-align:center}
 </style>
 
 <div id="viewport"><div id="stage"></div></div>
@@ -436,90 +458,124 @@ body[class*="th-"] #pos,body[class*="th-"] #track,body[class*="th-"] #savest{col
 /* ===== 한 달 기본 데이터 (화면의 '수정'으로 바꾼 내용은 따로 저장되어 이 위에 덮어씁니다) ===== */
 /* 반 선택: 주소 끝 #yu… 이면 유치부, 아니면 초등부 */
 /* 밝은 배경: 세이지 그린 */
-document.body.classList.add("th-a");
+/* 배경: 주소에 ?theme=b 처럼 붙이면 미리보기 (a 세이지 그린 · b 겨울 하늘 · c 크림·와인) */
+const THEME="th-c";   /* 12월: 3안 크림·와인 (관장님 선택) */
+document.body.classList.add((m=>m?"th-"+m[1]:THEME)(location.search.match(/[?&]theme=([abc])/)));
 const RAWH=(location.hash||"").slice(1);
 const GROUP=/^yu(-|$)/.test(RAWH)?"yu":"cho";
 const HP=GROUP==="yu"?"yu-":"";
-/* 11월 개편 (v14): 초등부 월·화·수 품새 날은 준비운동 → 기본동작 → 품새 → 겨루기 → 격파 */
-const KAEPYEON = ["준비운동:리듬트레이닝", "음악프로그램:음악타겟발차기", "기본동작:기본손동작",   /* v18: 음악타겟발차기 */ "품새:음악품새", "겨루기:비트 겨루기", "격파:발차기 격파"];
-/* v15: 초등부 목요일은 리듬트레이닝 · 뛰어돌려차기 · 음악줄넘기 */
-const THU_CHO = ["준비운동:리듬트레이닝", "격파:뛰어돌려차기 격파", "줄넘기:음악줄넘기"];
+/* 12월 초등부 1~17일: 계획표 대신 급별 수련 (관장님 2026-11-30)
+   유급자 : 기본손동작 · 음악품새 4장 · 리듬트레이닝+줄넘기 · 격파(돌려차기+뛰어돌려차기)
+   1품    : 기본발차기 · 음악품새 고려 · 음악줄넘기 1분 · 격파
+   2품 이상: 브릿지 · 음악품새 금강 · 미트발차기 · 격파
+   한 장에 세 급을 나란히 (KUPDEF). 순서는 관장님 말씀대로 기본기 → 음악품새 → 줄넘기·미트 → 격파 (정적→동적 규칙의 예외, 2026-11-30) */
+const KUP = ["급별:기본기", "급별:음악품새", "급별:줄넘기 · 미트", "급별:격파"];
+const LV = ["유급자", "1품", "2품 이상"];
+const KUPDEF = {
+  "기본기":{rank:3, fs:"기본손동작 · 기본발차기 · 브릿지", sub:"내 급에 맞는 기본기", tracks:[
+    {n:"기본손동작", h:"내 띠 영상을 보고\n구령에 맞춰 절도 있게!", v:["hand_white","hand_ygb"]},
+    {n:"기본발차기", h:"무릎을 먼저 높이 들고\n차고 나서 빠르게 제자리로", v:["kick_front","kick_round","kick_side","kick_back","kick_hook"]},
+    {n:"브릿지", h:"손과 발로 바닥을 밀고\n배를 하늘로! 10초 버티기\n손목·허리 준비운동 먼저", v:[]}]},
+  "음악품새":{rank:3, fs:"4장 · 고려 · 금강", sub:"음악에 맞춰 품새 · 마지막엔 개인품새 점검", tracks:[
+    {n:"음악품새 4장", h:"음악 박자에 맞춰\n한 동작씩 정확하게", v:["poom4","poom4_parts"], c:["p4"]},
+    {n:"음악품새 고려", h:"영상을 거울처럼 따라 하고\n음악에 맞춰 처음부터 끝까지", v:["koryo_m"], c:["koryo"]},
+    {n:"음악품새 금강", h:"영상을 거울처럼 따라 하고\n음악에 맞춰 처음부터 끝까지", v:["kumgang_m"], c:["kumgang"]}]},
+  "격파":{rank:3, fs:"돌려·뛰어돌려 · 뛰어돌려 · 턴차기", sub:"내 급에 맞는 발차기로 격파!", tracks:[
+    {n:"돌려차기 · 뛰어돌려차기", h:"돌려차기로 먼저 성공하고\n뛰어돌려차기에 도전!", v:["kick_round","breaking"]},
+    {n:"뛰어돌려차기", h:"두세 걸음 도약해 힘차게\n착지 후 바른 자세로 인사", v:["kick_round","breaking"]},
+    {n:"턴차기", h:"몸을 끝까지 돌려 정확하게\n잡아 준 친구에게 '고마워!'", v:["breaking"]}]},
+  "줄넘기 · 미트":{rank:3, music:"club", fs:"리듬+줄넘기 · 음악줄넘기 1분 · 미트", sub:"신나는 음악과 함께 · 마지막 운동", tracks:[
+    {n:"리듬트레이닝 + 줄넘기", h:"리듬트레이닝으로 박자 익히고\n음악에 맞춰 줄넘기", v:["rhythm2"]},
+    {n:"음악줄넘기 1분", h:"1분 동안 멈추지 않고!\n걸려도 바로 다시 시작", v:[], c:["rope"]},
+    {n:"미트발차기", h:"미트를 잘 보고 정확하게 팡!\n미트 잡아 준 친구에게 '고마워!'", v:["kick_front","kick_round"]}]}
+};
+const WEEKEND = {sat:"부모님과\n행복한 주말 보내세요", weekend:true, text:"이번 주도 열심히 수련한 우리 친구들, 부모님께 \"감사합니다!\" 인사하고 푹 쉬어요!", img:"m_bow"};
+const BALPYO = {sat:"품태권도\n발표회", text:"우리 아이들의 성장과 도전이 빛나는 무대! 시간과 장소는 밴드 공지를 확인해 주세요.", img:"h_balpyo"};
+const XMAS = {holiday:"크리스마스", text:"사랑과 기쁨이 가득한 날, 가족과 따뜻한 크리스마스 보내세요!", img:"h_xmas"};
+const WINTER = {holiday:"겨울방학", text:"따뜻하고 건강한 겨울방학 보내세요. 새해에 더 멋진 모습으로 만나요!", img:"h_winter"};
 const PLAN_CHO = {
-  year: 2026, month: 11, group: "초등부",
-  virtue: { word: "성실", def: "자신을 드러내지 않고 불평하지 않고 묵묵히 해내는 것",
-    missions: ["해야 할 일을 묵묵히 끝까지 해요", "힘들어도 불평하지 않고 해 봐요", "똑같은 발차기도 힘 있게 정성껏!",
-               "쉬고 싶은 마음을 스스로 이겨 내요", "수련에 빠지지 않고 꼭 나와요"] },
-  poomsae: { lo: "음악품새 4장", hi: "고려 · 금강" },   /* v14 개편 */
+  year: 2026, month: 12, group: "초등부",
+  virtue: { word: "감사", def: "베풀어준 호의나 도움에 대하여 마음이 따뜻하고 즐거운 것",
+    missions: ["미트 잡아 준 친구에게 \"고마워!\"", "다리 잡아 준 친구에게 고맙다고 인사", "가르쳐 주시는 사범님께 바른 인사",
+               "보살펴 주시는 부모님을 꼭 안아 드려요", "도움받은 만큼 나도 친구를 도와요"] },   /* B안 (관장님 선택) */
+  poomsae: { lo: "내 띠 태극 품새", hi: "고려 · 금강" },
   days: {
-    2:  KAEPYEON,
-    3:  KAEPYEON,
-    4:  KAEPYEON,
-    5:  THU_CHO,
-    6:  ["명상", "제미타프로그램:앞차기"],
-    7:  {sat:"부모님과\n행복한 주말 보내세요", weekend:true, text:"이번 주도 성실하게 수련한 우리 친구들, 푹 쉬고 월요일에 만나요!", img:"m_bow"},
-    9:  KAEPYEON,
-    10: KAEPYEON,
-    11: KAEPYEON,
-    12: THU_CHO,
-    13: ["명상", "매트운동:높이뛰기"],
-    14: {sat:"국기원\n보충수업", text:"국기원 심사를 앞두고 부족한 부분을 채우는 보충수업이에요.", img:"m_poomsae"},
-    16: KAEPYEON,
-    17: KAEPYEON,
-    18: KAEPYEON,
-    19: THU_CHO,
-    20: {items:["명상", "제미타프로그램:앞차기"], event:"1박2일 합숙"},
-    21: {sat:"1박2일 합숙", text:"자세한 일정과 준비물은 밴드 공지를 확인해 주세요.", img:"m_group_yellow"},
-    23: KAEPYEON,
-    24: KAEPYEON,
-    25: KAEPYEON,
-    26: ["심사:정기승급심사 총 연습"],
-    27: ["심사:정기승급심사"],
-    28: {sat:"국기원 심사", text:"시간과 장소는 별도로 공지해 드려요. 그동안 성실하게 연습한 만큼 자신 있게!", img:"m_trophy"},
-    30: ["심사:띠 수여식 · 심사평가"]
+    1:  KUP,
+    2:  KUP,
+    3:  {items:KUP, event:"재심사", eventText:"오늘은 재심사가 있어요. 연습한 만큼 자신 있게!"},
+    4:  KUP,
+    5:  WEEKEND,
+    7:  KUP,
+    8:  KUP,
+    9:  KUP,
+    10: KUP,
+    11: KUP,
+    12: WEEKEND,
+    14: KUP,
+    15: KUP,
+    16: KUP,
+    17: KUP,   /* 관장님: 1~17일 전부 급별 (발표회 연습 날도) */
+    18: BALPYO,
+    19: WEEKEND,
+    21: ["체력:짝꿍달리기", "커리큘럼:기본발차기", "품새:개인품새"],
+    22: ["체력:짝꿍달리기", "커리큘럼:기본손동작", "품새:개인품새"],
+    23: ["체력:장애물달리기", "커리큘럼:기본손동작", "품새:개인품새"],
+    24: ["레크레이션:크리스마스 레크레이션"],
+    25: XMAS,
+    26: WEEKEND,
+    28: ["체력:집중력달리기", "커리큘럼:기본발차기", "품새:개인품새"],
+    29: ["체력:집중력달리기", "커리큘럼:기본손동작", "품새:개인품새"],
+    30: WINTER,
+    31: WINTER
   }
 };
 
 const PLAN_YU = {
-  year: 2026, month: 11, group: "유치부",
+  year: 2026, month: 12, group: "유치부",
   virtue: PLAN_CHO.virtue, poomsae: { lo: "태극 1장", hi: "태극 1장" },
   days: {
-    2:  ["인성교육", "유아체육:지그재그 달리기", "커리큘럼:기본발차기 앞차기"],
-    3:  ["준비운동:바른체형교정", "유아체육:징검다리 훈련", "커리큘럼:기본막기"],
-    4:  ["준비운동:시청각준비운동", "유아체육:기초 점프운동", "커리큘럼:태극 1장"],
-    5:  ["줄넘기:원 줄넘기", "음악프로그램:태권체조"],
-    6:  ["명상", "매트운동:에어매트 점프운동"],
-    7:  PLAN_CHO.days[7],
-    9:  ["인성교육", "유아체육:협동심 달리기", "커리큘럼:기본발차기 돌려차기"],
-    10: ["준비운동:키성장스트레칭", "유아체육:중심잡기 운동", "커리큘럼:기본서기"],
-    11: ["준비운동:바른체형교정", "유아체육:왕복 점프운동", "커리큘럼:태극 1장"],
-    12: ["음악프로그램:태권체조", "매트운동:에어매트 매달리기"],
-    13: ["명상", "제미타프로그램:재미타 발차기"],
-    14: PLAN_CHO.days[14],
-    16: ["인성교육", "유아체육:미션 달리기", "커리큘럼:기본발차기 내려차기"],
-    17: ["준비운동:폼롤러스트레칭", "유아체육:점프 달리기", "커리큘럼:태극 1장"],
-    18: ["준비운동:키성장스트레칭", "유아체육:미션 임파서블", "커리큘럼:기본동작"],
-    19: ["줄넘기:시계 돌리기", "음악프로그램:태권체조"],
-    20: {items:["명상", "유아체육:종합장애물", "발표력:태권도를 배우는 목적"], event:"1박2일 합숙"},
-    21: PLAN_CHO.days[21],
-    23: ["인성교육", "유아체육:이어 달리기", "커리큘럼:기본발차기 미트발차기"],
-    24: ["준비운동:시청각준비운동", "유아체육:단계별 점프운동", "커리큘럼:태극 1장"],
-    25: ["준비운동:폼롤러스트레칭", "유아체육:균형감각 훈련", "커리큘럼:손날격파"],
-    26: PLAN_CHO.days[26], 27: PLAN_CHO.days[27], 28: PLAN_CHO.days[28], 30: PLAN_CHO.days[30]
+    1:  ["준비운동:시청각준비운동", "유아체육:기초 점프운동", "커리큘럼:태극 1장"],
+    2:  ["준비운동:바른체형교정", "유아체육:징검다리 훈련", "커리큘럼:기본막기"],
+    3:  ["줄넘기:원 줄넘기", "음악프로그램:태권체조"],
+    4:  ["발표회:발표회 연습"],
+    5:  WEEKEND,
+    7:  ["인성교육", "유아체육:지그재그 달리기", "커리큘럼:기본발차기 앞차기"],
+    8:  ["준비운동:바른체형교정", "유아체육:왕복 점프운동", "커리큘럼:태극 1장"],
+    9:  ["준비운동:키성장스트레칭", "유아체육:중심잡기 운동", "커리큘럼:기본서기"],
+    10: ["매트운동:에어매트 운동", "음악프로그램:태권체조"],
+    11: ["발표회:발표회 연습"],
+    12: WEEKEND,
+    14: ["인성교육", "유아체육:협동심 달리기", "커리큘럼:기본발차기 돌려차기"],
+    15: ["준비운동:키성장스트레칭", "유아체육:미션 임파서블", "커리큘럼:기본동작"],
+    16: ["준비운동:폼롤러스트레칭", "유아체육:점프 달리기", "커리큘럼:태극 1장"],
+    17: ["발표회:발표회 최종연습"],
+    18: BALPYO,
+    19: WEEKEND,
+    21: ["인성교육", "유아체육:미션 달리기", "커리큘럼:기본발차기 내려차기"],
+    22: ["준비운동:폼롤러스트레칭", "유아체육:균형감각 훈련", "커리큘럼:손날격파"],
+    23: ["준비운동:시청각준비운동", "유아체육:단계별 점프운동", "커리큘럼:태극 1장"],
+    24: ["레크레이션:크리스마스 레크레이션"],
+    25: XMAS,
+    26: WEEKEND,
+    28: ["인성교육", "유아체육:이어 달리기", "커리큘럼:기본발차기 미트발차기"],
+    29: ["명상", "레크레이션:공던지기"],
+    30: WINTER,
+    31: WINTER
   }
 };
 const PLAN = GROUP==="yu" ? PLAN_YU : PLAN_CHO;
 
 /* 품태권도 영상 커리큘럼 (D:\curriculrum\품태권도 에서 변환) */
 const VIDEOS = {
-  hand_white:{label:"기본손동작 · 흰띠", short:"흰띠", yt:"mAbP19fA7tU"},
-  hand_ygb:{label:"기본손동작 · 노랑·초록·파랑띠", short:"노랑·초록·파랑띠", yt:"ST7CMh-NHes"},
-  hand_po:{label:"기본손동작 · 보라·주황띠", short:"보라·주황띠", yt:"hQpTX-fuNYU"},
-  hand_red:{label:"기본손동작 · 빨간띠", short:"빨간띠", yt:"uPCbbHSqKNs"},
+  hand_white:{label:"기본손동작 · 흰띠", short:"흰띠", yt:"mAbP19fA7tU", local:1},
+  hand_ygb:{label:"기본손동작 · 노랑·초록·파랑띠", short:"노랑·초록·파랑띠", yt:"ST7CMh-NHes", local:1},
+  hand_po:{label:"기본손동작 · 보라·주황띠", short:"보라·주황띠", yt:"hQpTX-fuNYU", local:1},
+  hand_red:{label:"기본손동작 · 빨간띠", short:"빨간띠", yt:"uPCbbHSqKNs", local:1},
   kick_front:{label:"기본발차기 · 앞차기", short:"앞차기", yt:"5S1KT4sDA48", local:2},
   kick_round:{label:"기본발차기 · 돌려차기", short:"돌려차기", yt:"ZdzRZ195QYg", local:2},
   kick_side:{label:"기본발차기 · 옆차기", short:"옆차기", yt:"Rcb9dO5DkPw", local:2},
-  kick_back:{label:"기본발차기 · 뒤차기", short:"뒤차기", yt:"TdEf45dQVq0"},
-  kick_hook:{label:"기본발차기 · 뒤후리기", short:"뒤후리기", yt:"ZpKOJvA5fMM"},
+  kick_back:{label:"기본발차기 · 뒤차기", short:"뒤차기", yt:"TdEf45dQVq0", local:1},
+  kick_hook:{label:"기본발차기 · 뒤후리기", short:"뒤후리기", yt:"ZpKOJvA5fMM", local:1},
   poom1:{label:"태극 1장", short:"태극 1장", yt:"AjTWFZpvfyk"},
   poom2:{label:"태극 2장", short:"태극 2장", yt:"Zzk_DhpWlTw"},
   poom3:{label:"태극 3장", short:"태극 3장", yt:"5r9-TDv_2vA"},
@@ -576,10 +632,12 @@ const DEFAULT_VIDEOS = {
   "정기승급심사": GROUP==="yu" ? ["poom1"] : ["poom4","poom6"],
   "띠 수여식 · 심사평가":["belt"],
   "리듬트레이닝":["rhythm2"], "음악타겟발차기":["target_kick"], "비트 겨루기":["beat"], "발차기 격파":["kick_round"],   /* v14 개편 */
-  "뛰어돌려차기 격파":["kick_round"]   /* v15 */
+  "뛰어돌려차기 격파":["kick_round"],   /* v15 */
+  "개인품새":["poom4","poom6","koryo_m","kumgang_m"],   /* 12월 */
+  "발표회 연습":[], "발표회 최종연습":[]
 };
-const GROUPS = {"체력":"체력 훈련","격파":"격파","심사":"승급심사","PAPS":"PAPS 체력측정","커리큘럼":"커리큘럼교육","품새":"이달의 품새","줄넘기":"줄넘기","기술발차기":"기술발차기","매트운동":"매트운동","제미타프로그램":"재미타 프로그램","준비운동":"준비운동","유아체육":"유아체육","음악프로그램":"음악프로그램","발표력":"발표력","레크레이션":"레크레이션","기본동작":"기본동작","겨루기":"겨루기","기타":"오늘의 수련"};
-const GROUP_PHOTO = {"체력":"m_cheer","격파":"m_break","심사":"m_trophy","PAPS":"m_cheer","커리큘럼":"m_punch","품새":"m_poomsae","줄넘기":"m_pair_red","기술발차기":"m_kick_red","매트운동":"m_cheer","제미타프로그램":"m_break","준비운동":"m_cheer","유아체육":"m_group_yellow","음악프로그램":"m_girl_yellow","발표력":"m_bow","레크레이션":"m_group_yellow","기본동작":"m_punch","겨루기":"m_kick_pair","기타":"m_pair_red"};
+const GROUPS = {"급별":"급별 수련","발표회":"발표회","체력":"체력 훈련","격파":"격파","심사":"승급심사","PAPS":"PAPS 체력측정","커리큘럼":"커리큘럼교육","품새":"이달의 품새","줄넘기":"줄넘기","기술발차기":"기술발차기","매트운동":"매트운동","제미타프로그램":"재미타 프로그램","준비운동":"준비운동","유아체육":"유아체육","음악프로그램":"음악프로그램","발표력":"발표력","레크레이션":"레크레이션","기본동작":"기본동작","겨루기":"겨루기","기타":"오늘의 수련"};
+const GROUP_PHOTO = {"발표회":"m_group","체력":"m_cheer","격파":"m_break","심사":"m_trophy","PAPS":"m_cheer","커리큘럼":"m_punch","품새":"m_poomsae","줄넘기":"m_pair_red","기술발차기":"m_kick_red","매트운동":"m_cheer","제미타프로그램":"m_break","준비운동":"m_cheer","유아체육":"m_group_yellow","음악프로그램":"m_girl_yellow","발표력":"m_bow","레크레이션":"m_group_yellow","기본동작":"m_punch","겨루기":"m_kick_pair","기타":"m_pair_red"};
 
 const ACT = {
   "시청각준비운동":{sub:"화면을 보며 따라 하는 준비운동", photo:"m_cheer", how:["화면 속 동작을 잘 봐요","박자에 맞춰 크게 따라 해요","다치지 않게 천천히 시작!"]},
@@ -592,13 +650,21 @@ const ACT = {
   "왕복 점프운동":{sub:"왔다 갔다 점프!", photo:"m_group_yellow", how:["출발선에서 두 발 모으기","점프로 반대편까지","돌아올 때도 끝까지!"]},
   "중심잡기 운동":{sub:"한 발로 서서 버티기", photo:"m_girl_yellow", how:["한 발을 들고 팔을 옆으로","눈은 앞을 봐요","5초 버티기 도전!"]},
   "협동심 달리기":{sub:"친구와 함께 달려요", photo:"m_group_yellow", how:["친구 손을 꼭 잡아요","친구 속도에 맞춰 달려요","함께 도착하면 성공!"]},
-  "미션 임파서블":{sub:"미션을 해결하며 통과!", photo:"m_group_yellow", how:["사범님 미션을 끝까지 들어요","장애물을 하나씩 통과해요","끝까지 포기하지 않기! = 성실"]},
+  "미션 임파서블":{sub:"미션을 해결하며 통과!", photo:"m_group_yellow", how:["사범님 미션을 끝까지 들어요","장애물을 하나씩 통과해요","도와준 친구에게 \"고마워!\" = 감사"]},
+  /* ===== 12월 새 종목 ===== */
+  "발표회 연습":{sub:"통합수련 · 18일 발표회 무대 연습", photo:"m_group", cues: GROUP==="yu"?[]:["p4","koryo","kumgang"], how:["내 자리와 순서를 기억해요","음악에 맞춰 처음부터 끝까지","기합은 크고 자신 있게!","함께 무대에 서는 친구에게 \"고마워!\" = 감사"]},
+  "발표회 최종연습":{sub:"내일은 발표회! 실전처럼 마지막 연습", photo:"m_group", cues: GROUP==="yu"?[]:["p4","koryo","kumgang"], how:["입장부터 인사까지 실전처럼","틀려도 멈추지 않고 끝까지","내일 와 주실 부모님께 보여 드릴 멋진 모습!","오늘 일찍 자고 내일 만나요"]},
+  "짝꿍달리기":{sub:"짝과 발맞춰 함께 달려요", photo:"m_pair_red", how:["짝과 나란히 서서 출발 신호를 기다려요","짝의 속도에 맞춰 함께 달려요","함께 들어오면 성공! 짝에게 \"고마워!\""]},
+  "집중력달리기":{sub:"신호를 잘 듣고 번개처럼!", photo:"m_kick_red", how:["사범님 신호를 끝까지 들어요","신호에 맞춰 출발 · 멈춤 · 방향 바꾸기","틀려도 웃으며 다시 도전!"]},
+  "개인품새":{sub:"내 띠 품새를 스스로 점검해요", photo:"m_poomsae", how:[]},
+  "크리스마스 레크레이션":{sub:"다 함께 즐거운 크리스마스!", photo:"m_group_yellow", how:["사범님 설명을 잘 듣고 차례를 지켜요","친구와 함께 즐겁게, 안전하게","도와준 친구에게 \"고마워!\" = 감사"]},
+  "에어매트 운동":{sub:"폭신폭신 에어매트에서 신나게!", photo:"m_cheer", how:["한 명씩 차례대로 올라가요","사범님 신호에 맞춰 움직여요","내려올 때는 사뿐히, 안전하게"]},
   "점프 달리기":{sub:"달리다가 점프!", photo:"m_group_yellow", how:["신호에 맞춰 출발","장애물 앞에서 점프","착지 후 계속 달려요"]},
   "미션 달리기":{sub:"사범님 미션을 해결하며 달려요", photo:"m_group_yellow", how:["미션을 끝까지 듣고 출발","미션을 해결하고 돌아와요","친구를 큰 소리로 응원해요"]},
   "이어 달리기":{sub:"친구에게 바통을 이어 줘요", photo:"m_group_yellow", how:["내 차례를 기다리며 응원해요","바통을 꼭 잡고 끝까지 달려요","친구 손에 바통을 쏙! 건네요"]},
   "태극 1장":{sub:"커리큘럼 · 품새", photo:"m_poomsae", how:["영상으로 순서를 먼저 봐요","한 동작씩 정확하게","끝나면 바른 자세로 마무리"]},
   "기본발차기 미트발차기":{sub:"커리큘럼 · 기본발차기", photo:"m_kick_pair", how:["사범님 미트를 잘 봐요","무릎을 먼저 들고 정확하게 팡!","한 번 차고 바로 제자리로"]},
-  "장애물달리기":{sub:"넘고, 돌고, 끝까지 달려요", photo:"m_cheer", how:["출발 신호에 맞춰 차례대로 출발해요","장애물을 건너뛰지 않고 하나씩 정확하게","힘들어도 끝까지 완주하면 성공! = 성실"]},
+  "장애물달리기":{sub:"넘고, 돌고, 끝까지 달려요", photo:"m_cheer", how:["출발 신호에 맞춰 차례대로 출발해요","장애물을 건너뛰지 않고 하나씩 정확하게","끝까지 완주! 응원해 준 친구에게 \"고마워!\""]},
   "순발력달리기":{sub:"신호에 번개처럼 반응해요", photo:"m_kick_red", how:["사범님 신호를 잘 보고 들어요","신호가 나면 바로 출발!","방향을 바꿀 때는 몸을 낮춰요"]},
   "리듬트레이닝":{sub:"박자에 맞춰 발을 움직여요", photo:"m_girl_yellow", how:["음악 박자를 먼저 들어요","박자에 맞춰 스텝을 밟아요","틀려도 멈추지 말고 끝까지!"]},
   "음악품새":{sub:"음악에 맞춰 품새 · 마지막엔 개인품새 점검", photo:"m_poomsae", cues:["p4","koryo","kumgang"], how:[]},
@@ -667,7 +733,7 @@ const TRACKS = [
   {src:"assets/bgm3.mp3", name:"Sunny Travel · Nico Staf"},
   {src:"assets/bgm4.mp3", name:"Just Dance · Patrick Patrikios"}
 ];
-const MED = {src:"assets/med_sungsil.mp3", name:"품태권도 명상 · 11월 성실"};
+const MED = {src:"assets/med_gamsa.mp3", name:"품태권도 명상 · 12월 감사"};
 const CUES = {
   start:{src:"assets/cue_start.mp3",label:"수련 시작 음성"},
   shuttle:{src:"assets/cue_shuttle.mp3",label:"셔틀런 음원"},
@@ -693,6 +759,7 @@ const brand=`<div class="brand"><b>품태권도</b> · ${M}월 ${PLAN.group}</di
 const dayList=Object.keys(PLAN.days).map(Number).sort((a,b)=>a-b);
 const isSpecial=d=>{const e=PLAN.days[d];return !!(e&&(e.holiday||e.sat));};
 const clone=o=>JSON.parse(JSON.stringify(o));
+const josaRan=w=>{const c=String(w).charCodeAt(String(w).length-1)-0xAC00; return (c>=0&&c<11172&&c%28)?"이란":"란";};   /* 감사란 · 성실이란 */
 
 function strToItem(raw){
   if(raw==="품새") return {g:"품새", n:"이달의 품새"};
@@ -704,9 +771,10 @@ function strToItem(raw){
    숫자가 작을수록 정적 (0 명상·인성 → 1 스트레칭·발표 → 2 균형 → 3 품새·기본동작 → 4 발차기·격파 → 5 줄넘기·체조·매트 → 6 달리기·체력)
    같은 숫자끼리는 계획표 순서 그대로 */
 const MOVE_RANK_N = {"음악타겟발차기":1,"좌전굴":1,"중심잡기 운동":2,"균형감각 훈련":2,"악력":2,"에어매트 매달리기":3,"징검다리 훈련":5};
-const MOVE_RANK_G = {"명상":0,"인성교육":0,"준비운동":1,"발표력":1,"심사":3,"커리큘럼":3,"기본동작":3,"품새":3,"겨루기":4,"기술발차기":4,"제미타프로그램":4,"격파":4,
+const MOVE_RANK_G = {"명상":0,"인성교육":0,"준비운동":1,"발표력":1,"발표회":3,"심사":3,"커리큘럼":3,"기본동작":3,"품새":3,"겨루기":4,"기술발차기":4,"제미타프로그램":4,"격파":4,
                      "음악프로그램":5,"줄넘기":5,"매트운동":5,"체력":6,"유아체육":6,"레크레이션":6,"PAPS":6};
 function moveRank(it){
+  if(it.g==="급별" && KUPDEF[it.n]) return KUPDEF[it.n].rank;
   if(it.n in MOVE_RANK_N) return MOVE_RANK_N[it.n];
   if(it.g==="커리큘럼" && /발차기|격파/.test(it.n)) return 4;
   return it.g in MOVE_RANK_G ? MOVE_RANK_G[it.g] : 4;
@@ -749,9 +817,7 @@ function vidButtons(list, extra){
 }
 
 /* 날짜별 전달사항 포스터 (초등부·유치부 공통) */
-const NOTICE_POSTER = {
-  9:{img:"assets/notice_jjimjil.webp", t:"품찜질방합숙", video:"camp_hl", videoT:"▶ 1박2일 하이라이트 영상"}   /* v17 */
-};
+const NOTICE_POSTER = {};   /* 12월: 아직 없음 (11월 예: 9:{img:"assets/notice_jjimjil.webp", t:"품찜질방합숙", video:"camp_hl", videoT:"▶ 1박2일 하이라이트 영상"}) */
 function noticeSlide(d){
   const dow=dateOf(d).getDay(), txt=(STORE[d]&&STORE[d].notice)||((DAYPLUS[d]&&DAYPLUS[d].notice)||"");
   return {sid:"notice", label:"전달사항", music:"bgm", cls:"s-notice", html:`${brand}
@@ -763,9 +829,10 @@ function noticeSlide(d){
 
 
 /* 날짜별 마음 수련(동기부여) 장: 초등부·유치부 공통 */
-const MOTIV = GROUP==="yu" ? {} : { 2:true };   /* 10월 26일에 하려던 젠슨 황 마음 수련 → 11월 2일 (초등부만) */
-const MOTIV_SCRIPT = { 2:"얘들아, 앞으로는 AI가 어려운 문제도 풀어 주고 많은 것을 알려 줄 거예요. 그렇다면 우리는 어떤 사람으로 자라야 할까요?\n\n아는 것이 많은 것과 함께, 약속을 지키고 친구를 배려하고 어려운 일도 책임 있게 해내는 사람이 되어야 해요.\n\n그런데 이런 마음은 생각만 한다고 생기지 않아요. 직접 연습해야 해요. 태권도에서 발차기를 반복하다 보면 조금 힘들고, 품새가 잘 안 외워지면 그만하고 싶을 때가 있지요.\n\n그때 조금 더 집중하고, 한 번 더 연습해 보는 거예요. 금방 되지 않아도 꾸준히 하는 것이 인내, 그만하고 싶은 마음을 스스로 다스리는 것이 극기예요.\n\n그리고 하나 더! 영상 속 젠슨 황 대표님도 다시 도전할 때마다 실패할 수도 있다는 걸 받아들여야 한다고 말했어요. 처음 해 보는 동작은 넘어지고 틀릴 수 있어요. 실패를 두려워하지 않고 다시 해 보는 마음, 그것이 도전정신이에요. 이번 달 말에는 승급심사가 있어요. 연습이 생각만큼 잘 안 돼도 괜찮아요. 지난번의 나보다 한 번 더 도전하는 친구가 진짜 멋진 태권도인이에요.\n\n그렇게 해낸 경험이 쌓이면 ‘어려워도 해 볼 수 있어’라는 마음이 생겨요. 그 힘은 공부할 때도, 약속을 지킬 때도, 친구와의 문제를 해결할 때도 도움이 될 거예요.\n\n우리 태권도는 몸과 함께 마음도 수련하는 곳이에요. 이번 한 주 동안 여러분이 이겨 낸 작은 어려움 하나하나가 마음을 자라게 할 거예요." };   // 관장님 이야기 전문
-const NO_MED = GROUP==="yu" ? {} : { 2:true };   // 명상 장을 빼는 날
+const MOTIV = {};   /* 12월: 없음 (11월은 2일 젠슨 황 마음 수련, 초등부만) */
+const MOTIV_SCRIPT_NOV = { 2:"얘들아, 앞으로는 AI가 어려운 문제도 풀어 주고 많은 것을 알려 줄 거예요. 그렇다면 우리는 어떤 사람으로 자라야 할까요?\n\n아는 것이 많은 것과 함께, 약속을 지키고 친구를 배려하고 어려운 일도 책임 있게 해내는 사람이 되어야 해요.\n\n그런데 이런 마음은 생각만 한다고 생기지 않아요. 직접 연습해야 해요. 태권도에서 발차기를 반복하다 보면 조금 힘들고, 품새가 잘 안 외워지면 그만하고 싶을 때가 있지요.\n\n그때 조금 더 집중하고, 한 번 더 연습해 보는 거예요. 금방 되지 않아도 꾸준히 하는 것이 인내, 그만하고 싶은 마음을 스스로 다스리는 것이 극기예요.\n\n그리고 하나 더! 영상 속 젠슨 황 대표님도 다시 도전할 때마다 실패할 수도 있다는 걸 받아들여야 한다고 말했어요. 처음 해 보는 동작은 넘어지고 틀릴 수 있어요. 실패를 두려워하지 않고 다시 해 보는 마음, 그것이 도전정신이에요. 이번 달 말에는 승급심사가 있어요. 연습이 생각만큼 잘 안 돼도 괜찮아요. 지난번의 나보다 한 번 더 도전하는 친구가 진짜 멋진 태권도인이에요.\n\n그렇게 해낸 경험이 쌓이면 ‘어려워도 해 볼 수 있어’라는 마음이 생겨요. 그 힘은 공부할 때도, 약속을 지킬 때도, 친구와의 문제를 해결할 때도 도움이 될 거예요.\n\n우리 태권도는 몸과 함께 마음도 수련하는 곳이에요. 이번 한 주 동안 여러분이 이겨 낸 작은 어려움 하나하나가 마음을 자라게 할 거예요." };   // 관장님 이야기 전문
+const MOTIV_SCRIPT = {};
+const NO_MED = {};   // 명상 장을 빼는 날 (12월 없음)
 function motivSlides(d){
   const T=(k,def,tag="span",cls="")=>E("mot."+k,textFor(d,"mot."+k,def),tag,cls);
   const say=(k,def)=>`<div class="say"><b>사범님 멘트</b>${T(k,def)}</div>`;
@@ -839,11 +906,11 @@ function buildDeck(d){
     <img class="photo" src="assets/${GROUP==="yu"?"m_group_yellow":"m_pair_red"}.webp" alt="도복을 입은 품태권도 모델 수련생들">`});
   const MV=MOTIV[d]?motivSlides(d):null;
   const flow=[...(MV?[["마음 수련 · 인내 극기 도전","젠슨 황 영상 · 이야기"]]:[]),...(DP&&DP.start?[["시작 멘트",TM["시작 멘트"]||""]]:[]),...(NO_MED[d]?[]:[["음악 명상",""]]),["이달의 인성",PLAN.virtue.word],...(hasWarmItem?[]:[["준비운동",TM["준비운동"]||"스트레칭"]]),
-    ...items.map((it,k)=>[it.n, (it.g==="품새"?`${itemField(it,"lo")} · ${itemField(it,"hi")}`:GROUPS[it.g]||it.g)+(k===0&&TM["본운동"]?` · 본운동 ${TM["본운동"]}`:""), true]),
+    ...items.map((it,k)=>[it.n, (it.g==="급별"&&KUPDEF[it.n]?KUPDEF[it.n].fs:it.g==="품새"?`${itemField(it,"lo")} · ${itemField(it,"hi")}`:GROUPS[it.g]||it.g)+(k===0&&TM["본운동"]?` · 본운동 ${TM["본운동"]}`:""), true]),
     ...(DP&&DP.end?[["종료 멘트",TM["종료 멘트"]||""]]:[]),["마무리 인사",TM["마무리"]||""],["전달사항",""]];
   S.push({sid:"flow", label:"오늘의 수업", music:"bgm", cls:"s-flow", html:`${deco}${brand}
     <div class="title">오늘의 <span>수업 순서</span></div>
-    <ol class="flow ${flow.length>9?"dense":""}">${flow.map((f,i)=>`<li class="${f[2]?"main":""}" style="animation-delay:${i*.06}s"><span class="no">${i+1}</span><span class="tx">${esc(f[0])}${f[1]?`<small>${esc(f[1])}</small>`:""}</span></li>`).join("")}</ol>
+    <ol class="flow ${flow.length>8?"dense":""}">${flow.map((f,i)=>`<li class="${f[2]?"main":""}" style="animation-delay:${i*.06}s"><span class="no">${i+1}</span><span class="tx">${esc(f[0])}${f[1]?`<small>${esc(f[1])}</small>`:""}</span></li>`).join("")}</ol>
     <img class="photo" src="assets/m_group.webp" alt="품태권도 모델 수련생들">`});
   if(MV) S.push(...MV.pre);
   if(DP&&DP.start) S.push({sid:"talk1", label:"시작 멘트", music:"bgm", cls:"s-talk", html:`${deco}${brand}
@@ -857,10 +924,10 @@ function buildDeck(d){
     ${E("med.p",textFor(d,"med.p","허리를 펴고 바르게 앉아요\n눈을 감고, 천천히 숨을 들이쉬고 내쉬어요"),"p","","")}</div>`});
   const mi=PLAN.virtue.missions[(d-1)%PLAN.virtue.missions.length];
   S.push({sid:"virtue", label:"이달의 인성", music:"med", cls:"s-virtue", html:`
-    <div class="eyebrow">${M}월 이달의 인성</div><img class="cal" src="assets/cal_sungsil.webp" alt="${esc(PLAN.virtue.word)}">
-    <div class="def">${esc(PLAN.virtue.word)}이란 <b>${esc(PLAN.virtue.def)}</b>을 뜻합니다.</div>
+    <div class="eyebrow">${M}월 이달의 인성</div><img class="cal" src="assets/cal_gamsa.webp" alt="${esc(PLAN.virtue.word)}">
+    <div class="def">${esc(PLAN.virtue.word)}${josaRan(PLAN.virtue.word)} <b>${esc(PLAN.virtue.def)}</b>을 뜻합니다.</div>
     <div class="mission"><i>오늘의 ${esc(PLAN.virtue.word)} 실천</i>${E("virtue.m",textFor(d,"virtue.m",mi))}</div>
-    <img class="photo" src="assets/nov_tiger.webp" alt="토마토 상자를 든 품태권도 백랑이"><img class="photo2" src="assets/nov_bear.webp" alt="채소를 든 품태권도 흑곰이">`});
+    <img class="photo" src="assets/baekrang2.webp" alt="도복을 입은 품태권도 백랑이"><img class="photo2" src="assets/heukgom.webp" alt="도복을 입은 품태권도 흑곰이">`});
   const wh=["목 · 어깨 · 손목 돌리기","다리 · 발목 스트레칭","제자리 뛰기로 몸에 열을 올려요",""];
   if(!hasWarmItem) S.push({sid:"warm", label:"준비운동", music:"bgm", cls:"s-act warm", html:`${deco}<div class="halo"></div>${brand}
     <div class="kicker"><span class="chip">준비운동</span><span class="chip olive">Warming up</span></div>
@@ -868,7 +935,25 @@ function buildDeck(d){
     <ul class="how">${wh.map((h,j)=>{const t=textFor(d,"warm.h"+j,h);return `<li class="${t?"":"empty"}"><b>${j+1}</b>${E("warm.h"+j,t)}</li>`}).join("")}</ul>
     <div class="acts2">${vidButtons(DEFAULT_VIDEOS["준비운동"])}</div>
     <img class="photo" src="assets/m_cheer.webp" alt="두 팔을 들어 응원하는 모델 수련생">`});
+  let mtxDone=false;
   items.forEach((it)=>{ const idx=allItems.indexOf(it);
+    /* 12월 초등부 급별 수련: 한눈에 보기 1장 + 단계마다 세 급을 나란히 */
+    if(it.g==="급별" && KUPDEF[it.n]){
+      const K=KUPDEF[it.n];
+      if(!mtxDone){ mtxDone=true;
+        const ks=items.filter(x=>x.g==="급별"&&KUPDEF[x.n]);
+        S.push({sid:"mtx", label:"급별 수련 한눈에", music:"bgm", cls:"s-mtx", html:`${deco}${brand}
+          <div class="title">오늘의 <span>급별 수련</span></div>
+          <div class="mtx" style="grid-template-rows:90px repeat(${ks.length},1fr)"><div class="mh"></div>${LV.map((l,j)=>`<div class="mh"><span class="lv lv${j}">${l}</span></div>`).join("")}
+          ${ks.map((x,r)=>`<div class="mr">${r+1}. ${esc(x.n)}</div>${KUPDEF[x.n].tracks.map(t=>`<div>${esc(t.n)}</div>`).join("")}`).join("")}</div>`});
+      }
+      S.push({sid:"i"+idx, label:it.n, music:K.music||"bgm", cls:"s-act s-trk", html:`${deco}<div class="halo"></div>${brand}
+        <div class="kicker"><span class="chip">급별 수련</span>${K.music==="club"?`<span class="chip red">♪ 클럽 음악</span>`:""}<span class="chip olive">${esc(K.sub)}</span></div>
+        <h2>${esc(it.n)}</h2>
+        <div class="tracks">${K.tracks.map((t,j)=>`<div class="tcol"><span class="lv lv${j}">${LV[j]}</span><div class="tn">${esc(t.n)}</div><div class="th">${esc(t.h)}</div>
+          <div class="tb">${cueButtons(t.c||[])}${vidButtons((t.v||[]).filter(v=>VIDEOS[v]))}</div></div>`).join("")}</div>`});
+      return;
+    }
     const a=ACT[it.n]||{}, vids=videosOf(it), photo=a.photo||GROUP_PHOTO[it.g]||"m_pair_red";
     if(it.g==="품새"){
       S.push({sid:"i"+idx, label:it.n, music:"bgm", cls:"s-act", html:`${deco}<div class="halo"></div>${brand}
@@ -900,8 +985,8 @@ function buildDeck(d){
       <img class="photo" src="assets/${photo}.webp" alt="${esc(it.n)} 동작의 모델 수련생">`});
   });
   const nd=dayList.find(x=>x>d && !isSpecial(x));
-  const nextTxt = nd ? `${M}월 ${nd}일(${DOW_KO[dateOf(nd).getDay()]}) · ${itemsFor(nd).map(i=>i.n).join(" · ")}` : "다음 달 수련계획을 기대해 주세요!";
-  const evt = e.event ? `<div class="next" style="background:var(--blue);color:#fff"><i style="color:#dfe6ff">오늘의 일정</i>${E("end.evt",textFor(d,"end.evt",e.event+" 출발! 선생님 말씀 잘 듣고 안전하게"))}</div>` : "";
+  const nextTxt = nd ? `${M}월 ${nd}일(${DOW_KO[dateOf(nd).getDay()]}) · ${itemsFor(nd).every(i=>i.g==="급별")?"급별 수련 (유급자 · 1품 · 2품 이상)":itemsFor(nd).map(i=>i.n).join(" · ")}` : "다음 달 수련계획을 기대해 주세요!";
+  const evt = e.event ? `<div class="next" style="background:var(--blue);color:#fff"><i style="color:#dfe6ff">오늘의 일정</i>${E("end.evt",textFor(d,"end.evt",e.eventText||(e.event+" 출발! 선생님 말씀 잘 듣고 안전하게")))}</div>` : "";
   if(DP&&DP.end) S.push({sid:"talk2", label:"종료 멘트", music:"bgm", cls:"s-talk end2", html:`${deco}${brand}
     <div class="kicker"><span class="chip">종료 멘트</span>${TM["종료 멘트"]?`<span class="chip olive">${esc(TM["종료 멘트"])}</span>`:""}</div>
     <h2>오늘 잘 들었나요?</h2>
@@ -935,7 +1020,7 @@ function buildMonth(){
     cells+=`<button class="gc ${cls}" data-day="${d}"><span class="n">${d}</span><span class="s">${esc(s)}</span></button>`;
   }
   const used=lead+[...Array(lastDay)].filter((_,i)=>dateOf(i+1).getDay()!==0).length, tail=(6-used%6)%6;
-  if(lead<2 && tail>=2) cells+=`<div class="gc theme" style="grid-column:span ${tail}"><img src="assets/nov_tiger.webp" alt="" style="height:100%;max-height:150px"><img src="assets/cal_sungsil.webp" alt="${esc(PLAN.virtue.word)}" style="height:110px"><span class="s">${esc(PLAN.virtue.def)}</span><img src="assets/nov_bear.webp" alt="" style="height:100%;max-height:150px;margin-left:auto"></div>`;
+  if(lead<2 && tail>=2) cells+=`<div class="gc theme" style="grid-column:span ${tail}"><img src="assets/baekrang2.webp" alt="" style="height:100%;max-height:150px"><img src="assets/cal_gamsa.webp" alt="${esc(PLAN.virtue.word)}" style="height:100px"><span class="s">${esc(PLAN.virtue.def)}</span><img src="assets/heukgom.webp" alt="" style="height:100%;max-height:150px;margin-left:auto"></div>`;
   return [{sid:"month", label:"한 달 보기", music:"bgm", cls:"s-month", html:`<div class="head">${M}월 ${PLAN.group} 수련계획<span>날짜를 누르면 그날 수업 PPT가 열려요</span></div><div class="grid">${cells}</div>`}];
 }
 
@@ -1310,6 +1395,8 @@ function begin(withMusic){
 document.getElementById("go").onclick=()=>begin(true);
 document.getElementById("quiet").onclick=()=>begin(false);
 try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{});}catch(e){}
+/* 점검용: ?nostart=1&s=5 → 시작 창 없이 5번째 장 (평소 주소에는 영향 없음) */
+(q=>{ if(q.has("nostart")) document.getElementById("start").hidden=true; if(q.get("s")) show(+q.get("s")); })(new URLSearchParams(location.search));
 
 
 /* ===== 초등부 ↔ 유치부 ===== */
@@ -1317,7 +1404,7 @@ const grpBtn=document.getElementById("grp");
 grpBtn.textContent = GROUP==="yu" ? "🔁 초등부 보기" : "🔁 유치부 보기";
 grpBtn.onclick=()=>{ const c = curDay==="month" ? "month" : "d"+curDay; location.hash="#"+(GROUP==="yu"?"":"yu-")+c; location.reload(); };
 /* ===== 오늘만 공유 ===== */
-const SHARE_BASE = EMBED ? (location.origin+location.pathname) : "https://claude.ai/artifact/S9oAiKPqrVTQCk3T3iHL42";
+const SHARE_BASE = EMBED ? (location.origin+location.pathname) : "https://claude.ai/artifact/GDUHggb88cLTvHHwvNes5r";   /* 12월 아티팩트 */
 const sharebox=document.getElementById("sharebox"), sbody=document.getElementById("sbody");
 function shareRow(title,desc,url,id){ return `<div class="it"><b>${esc(title)}</b><p class="hint">${esc(desc)}</p>
   <input type="text" id="${id}" readonly value="${esc(url)}" aria-label="${esc(title)} 링크" style="width:100%;box-sizing:border-box">
