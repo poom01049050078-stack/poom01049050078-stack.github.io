@@ -404,6 +404,14 @@ body[class*="th-"] #pos,body[class*="th-"] #track,body[class*="th-"] #savest{col
 .mtx .mh{background:transparent;padding:0;justify-content:center}
 .mtx .mh .lv{align-self:center;font-size:38px}
 .mtx .mr{background:var(--acc,var(--olive));color:#fff;font-size:42px;white-space:nowrap;justify-content:center;text-align:center}
+/* v2: 급별 순서 = 유급자 4장 → 1품 4장 → 2품 이상 4장 (관장님 2026-12-01) */
+.mtx.lvrows{grid-template-columns:250px repeat(4,1fr)}
+.mtx.lvrows>div{font-size:44px;padding:0 24px}
+.mtx.lvrows .mc{background:var(--acc,var(--olive));color:#fff;font-size:38px;justify-content:center;text-align:center;white-space:nowrap}
+.mtx.lvrows .ml{background:transparent;padding:0;justify-content:center}
+.mtx.lvrows .ml .lv{font-size:36px}
+.s-act .kicker .lv{align-self:center;font-size:30px;padding:12px 24px}
+.s-act h2.xlong{font-size:112px}
 </style>
 
 <div id="viewport"><div id="stage"></div></div>
@@ -468,26 +476,27 @@ const HP=GROUP==="yu"?"yu-":"";
    유급자 : 기본손동작 · 음악품새 4장 · 리듬트레이닝+줄넘기 · 격파(돌려차기+뛰어돌려차기)
    1품    : 기본발차기 · 음악품새 고려 · 음악줄넘기 1분 · 격파
    2품 이상: 브릿지 · 음악품새 금강 · 미트발차기 · 격파
-   한 장에 세 급을 나란히 (KUPDEF). 순서는 관장님 말씀대로 기본기 → 음악품새 → 줄넘기·미트 → 격파 (정적→동적 규칙의 예외, 2026-11-30) */
+   순서는 관장님 말씀대로 기본기 → 음악품새 → 줄넘기·미트 → 격파 (정적→동적 규칙의 예외, 2026-11-30)
+   v2 (2026-12-01): 한눈에 보기 다음에 유급자 4장 → 1품 4장 → 2품 이상 4장으로 급마다 이어서 진행. p = 그 장의 모델 사진 */
 const KUP = ["급별:기본기", "급별:음악품새", "급별:줄넘기 · 미트", "급별:격파"];
 const LV = ["유급자", "1품", "2품 이상"];
 const KUPDEF = {
   "기본기":{rank:3, fs:"기본손동작 · 기본발차기 · 브릿지", sub:"내 급에 맞는 기본기", tracks:[
-    {n:"기본손동작", h:"내 띠 영상을 보고\n구령에 맞춰 절도 있게!", v:["hand_white","hand_ygb"]},
-    {n:"기본발차기", h:"무릎을 먼저 높이 들고\n차고 나서 빠르게 제자리로", v:["kick_front","kick_round","kick_side","kick_back","kick_hook"]},
-    {n:"브릿지", h:"손과 발로 바닥을 밀고\n배를 하늘로! 10초 버티기\n손목·허리 준비운동 먼저", v:[]}]},
+    {n:"기본손동작", s:"손동작", h:"내 띠 영상을 보고\n구령에 맞춰 절도 있게!", v:["hand_white","hand_ygb"], p:"m_punch"},
+    {n:"기본발차기", s:"발차기", h:"무릎을 먼저 높이 들고\n차고 나서 빠르게 제자리로", v:["kick_front","kick_round","kick_side","kick_back","kick_hook"], p:"m_kick_red"},
+    {n:"브릿지", h:"손과 발로 바닥을 밀고\n배를 하늘로! 10초 버티기\n손목·허리 준비운동 먼저", v:[], p:"m_cheer"}]},
   "음악품새":{rank:3, fs:"4장 · 고려 · 금강", sub:"음악에 맞춰 품새 · 마지막엔 개인품새 점검", tracks:[
-    {n:"음악품새 4장", h:"음악 박자에 맞춰\n한 동작씩 정확하게", v:["poom4","poom4_parts"], c:["p4"]},
-    {n:"음악품새 고려", h:"영상을 거울처럼 따라 하고\n음악에 맞춰 처음부터 끝까지", v:["koryo_m"], c:["koryo"]},
-    {n:"음악품새 금강", h:"영상을 거울처럼 따라 하고\n음악에 맞춰 처음부터 끝까지", v:["kumgang_m"], c:["kumgang"]}]},
+    {n:"음악품새 4장", s:"4장", h:"음악 박자에 맞춰\n한 동작씩 정확하게", v:["poom4","poom4_parts"], c:["p4"], p:"m_poomsae"},
+    {n:"음악품새 고려", s:"고려", h:"영상을 거울처럼 따라 하고\n음악에 맞춰 처음부터 끝까지", v:["koryo_m"], c:["koryo"], p:"m_poomsae"},
+    {n:"음악품새 금강", s:"금강", h:"영상을 거울처럼 따라 하고\n음악에 맞춰 처음부터 끝까지", v:["kumgang_m"], c:["kumgang"], p:"m_poomsae"}]},
   "격파":{rank:3, fs:"돌려·뛰어돌려 · 뛰어돌려 · 턴차기", sub:"내 급에 맞는 발차기로 격파!", tracks:[
-    {n:"돌려차기 · 뛰어돌려차기", h:"돌려차기로 먼저 성공하고\n뛰어돌려차기에 도전!", v:["kick_round","breaking"]},
-    {n:"뛰어돌려차기", h:"두세 걸음 도약해 힘차게\n착지 후 바른 자세로 인사", v:["kick_round","breaking"]},
-    {n:"턴차기", h:"몸을 끝까지 돌려 정확하게\n잡아 준 친구에게 '고마워!'", v:["breaking"]}]},
+    {n:"돌려차기 · 뛰어돌려차기", s:"격파", h:"돌려차기로 먼저 성공하고\n뛰어돌려차기에 도전!", v:["kick_round","breaking"], p:"m_break"},
+    {n:"뛰어돌려차기", s:"격파", h:"두세 걸음 도약해 힘차게\n착지 후 바른 자세로 인사", v:["kick_round","breaking"], p:"m_break"},
+    {n:"턴차기", s:"격파", h:"몸을 끝까지 돌려 정확하게\n잡아 준 친구에게 '고마워!'", v:["breaking"], p:"m_break"}]},
   "줄넘기 · 미트":{rank:3, music:"club", fs:"리듬+줄넘기 · 음악줄넘기 1분 · 미트", sub:"신나는 음악과 함께 · 마지막 운동", tracks:[
-    {n:"리듬트레이닝 + 줄넘기", h:"리듬트레이닝으로 박자 익히고\n음악에 맞춰 줄넘기", v:["rhythm2"]},
-    {n:"음악줄넘기 1분", h:"1분 동안 멈추지 않고!\n걸려도 바로 다시 시작", v:[], c:["rope"]},
-    {n:"미트발차기", h:"미트를 잘 보고 정확하게 팡!\n미트 잡아 준 친구에게 '고마워!'", v:["kick_front","kick_round"]}]}
+    {n:"리듬트레이닝 + 줄넘기", s:"리듬줄넘기", h:"리듬트레이닝으로 박자 익히고\n음악에 맞춰 줄넘기", v:["rhythm2"], p:"m_pair_red"},
+    {n:"음악줄넘기 1분", s:"음악줄넘기", h:"1분 동안 멈추지 않고!\n걸려도 바로 다시 시작", v:[], c:["rope"], p:"m_pair_red"},
+    {n:"미트발차기", s:"미트", h:"미트를 잘 보고 정확하게 팡!\n미트 잡아 준 친구에게 '고마워!'", v:["kick_front","kick_round"], p:"m_kick_pair"}]}
 };
 const WEEKEND = {sat:"부모님과\n행복한 주말 보내세요", weekend:true, text:"이번 주도 열심히 수련한 우리 친구들, 부모님께 \"감사합니다!\" 인사하고 푹 쉬어요!", img:"m_bow"};
 const BALPYO = {sat:"품태권도\n발표회", text:"우리 아이들의 성장과 도전이 빛나는 무대! 시간과 장소는 밴드 공지를 확인해 주세요.", img:"h_balpyo"};
@@ -906,7 +915,11 @@ function buildDeck(d){
     <img class="photo" src="assets/${GROUP==="yu"?"m_group_yellow":"m_pair_red"}.webp" alt="도복을 입은 품태권도 모델 수련생들">`});
   const MV=MOTIV[d]?motivSlides(d):null;
   const flow=[...(MV?[["마음 수련 · 인내 극기 도전","젠슨 황 영상 · 이야기"]]:[]),...(DP&&DP.start?[["시작 멘트",TM["시작 멘트"]||""]]:[]),...(NO_MED[d]?[]:[["음악 명상",""]]),["이달의 인성",PLAN.virtue.word],...(hasWarmItem?[]:[["준비운동",TM["준비운동"]||"스트레칭"]]),
-    ...items.map((it,k)=>[it.n, (it.g==="급별"&&KUPDEF[it.n]?KUPDEF[it.n].fs:it.g==="품새"?`${itemField(it,"lo")} · ${itemField(it,"hi")}`:GROUPS[it.g]||it.g)+(k===0&&TM["본운동"]?` · 본운동 ${TM["본운동"]}`:""), true]),
+    ...(()=>{ const out=[]; let kd=false; items.forEach((it,k)=>{
+      /* v2: 급별 수련은 유급자 · 1품 · 2품 이상 세 줄로 */
+      if(it.g==="급별"&&KUPDEF[it.n]){ if(kd) return; kd=true; const ks=items.filter(x=>x.g==="급별"&&KUPDEF[x.n]);
+        LV.forEach((l,j)=>out.push([l+" 수련", ks.map(x=>KUPDEF[x.n].tracks[j].s||KUPDEF[x.n].tracks[j].n).join(" · "), true])); return; }
+      out.push([it.n, (it.g==="품새"?`${itemField(it,"lo")} · ${itemField(it,"hi")}`:GROUPS[it.g]||it.g)+(k===0&&TM["본운동"]?` · 본운동 ${TM["본운동"]}`:""), true]); }); return out; })(),
     ...(DP&&DP.end?[["종료 멘트",TM["종료 멘트"]||""]]:[]),["마무리 인사",TM["마무리"]||""],["전달사항",""]];
   S.push({sid:"flow", label:"오늘의 수업", music:"bgm", cls:"s-flow", html:`${deco}${brand}
     <div class="title">오늘의 <span>수업 순서</span></div>
@@ -937,21 +950,23 @@ function buildDeck(d){
     <img class="photo" src="assets/m_cheer.webp" alt="두 팔을 들어 응원하는 모델 수련생">`});
   let mtxDone=false;
   items.forEach((it)=>{ const idx=allItems.indexOf(it);
-    /* 12월 초등부 급별 수련: 한눈에 보기 1장 + 단계마다 세 급을 나란히 */
+    /* 12월 초등부 급별 수련: 한눈에 보기 1장 → 유급자 4장 → 1품 4장 → 2품 이상 4장 (v2, 관장님 2026-12-01) */
     if(it.g==="급별" && KUPDEF[it.n]){
-      const K=KUPDEF[it.n];
-      if(!mtxDone){ mtxDone=true;
-        const ks=items.filter(x=>x.g==="급별"&&KUPDEF[x.n]);
-        S.push({sid:"mtx", label:"급별 수련 한눈에", music:"bgm", cls:"s-mtx", html:`${deco}${brand}
-          <div class="title">오늘의 <span>급별 수련</span></div>
-          <div class="mtx" style="grid-template-rows:90px repeat(${ks.length},1fr)"><div class="mh"></div>${LV.map((l,j)=>`<div class="mh"><span class="lv lv${j}">${l}</span></div>`).join("")}
-          ${ks.map((x,r)=>`<div class="mr">${r+1}. ${esc(x.n)}</div>${KUPDEF[x.n].tracks.map(t=>`<div>${esc(t.n)}</div>`).join("")}`).join("")}</div>`});
-      }
-      S.push({sid:"i"+idx, label:it.n, music:K.music||"bgm", cls:"s-act s-trk", html:`${deco}<div class="halo"></div>${brand}
-        <div class="kicker"><span class="chip">급별 수련</span>${K.music==="club"?`<span class="chip red">♪ 클럽 음악</span>`:""}<span class="chip olive">${esc(K.sub)}</span></div>
-        <h2>${esc(it.n)}</h2>
-        <div class="tracks">${K.tracks.map((t,j)=>`<div class="tcol"><span class="lv lv${j}">${LV[j]}</span><div class="tn">${esc(t.n)}</div><div class="th">${esc(t.h)}</div>
-          <div class="tb">${cueButtons(t.c||[])}${vidButtons((t.v||[]).filter(v=>VIDEOS[v]))}</div></div>`).join("")}</div>`});
+      if(mtxDone) return; mtxDone=true;
+      const ks=items.filter(x=>x.g==="급별"&&KUPDEF[x.n]);
+      S.push({sid:"mtx", label:"급별 수련 한눈에", music:"bgm", cls:"s-mtx", html:`${deco}${brand}
+        <div class="title">오늘의 <span>급별 수련</span></div>
+        <div class="mtx lvrows" style="grid-template-columns:250px repeat(${ks.length},1fr);grid-template-rows:96px repeat(${LV.length},1fr)"><div class="ml"></div>${ks.map((x,r)=>`<div class="mc">${r+1}. ${esc(x.n)}</div>`).join("")}
+        ${LV.map((l,j)=>`<div class="ml"><span class="lv lv${j}">${l}</span></div>${ks.map(x=>`<div>${esc(KUPDEF[x.n].tracks[j].n)}</div>`).join("")}`).join("")}</div>`});
+      LV.forEach((l,j)=>ks.forEach((x,r)=>{ const K=KUPDEF[x.n], t=K.tracks[j], xi=allItems.indexOf(x);
+        const how=String(t.h).split("\n").map((h,q)=>`<li><b>${q+1}</b><span>${esc(h)}</span></li>`).join("");
+        S.push({sid:`i${xi}_${j}`, label:`${l} · ${t.n}`, music:K.music||"bgm", cls:"s-act", html:`${deco}<div class="halo"></div>${brand}
+          <div class="kicker"><span class="lv lv${j}">${l} ${r+1}/${ks.length}</span><span class="chip">${esc(x.n)}</span>${K.music==="club"?`<span class="chip red">♪ 클럽 음악</span>`:""}</div>
+          <h2 class="${t.n.length>8?"xlong":t.n.length>6?"long":""}">${esc(t.n)}</h2>
+          <ul class="how">${how}</ul>
+          <div class="acts2">${cueButtons(t.c||[])}${vidButtons((t.v||[]).filter(v=>VIDEOS[v]))}</div>
+          <img class="photo" src="assets/${t.p||GROUP_PHOTO["기타"]}.webp" alt="${esc(t.n)} 동작의 모델 수련생">`});
+      }));
       return;
     }
     const a=ACT[it.n]||{}, vids=videosOf(it), photo=a.photo||GROUP_PHOTO[it.g]||"m_pair_red";
