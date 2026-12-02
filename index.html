@@ -412,6 +412,14 @@ body[class*="th-"] #pos,body[class*="th-"] #track,body[class*="th-"] #savest{col
 .mtx.lvrows .ml .lv{font-size:36px}
 .s-act .kicker .lv{align-self:center;font-size:30px;padding:12px 24px}
 .s-act h2.xlong{font-size:112px}
+/* v3: 급마다 한 페이지에 네 종목 */
+.s-lv h2{font-size:130px!important;top:215px}
+.s-lv .tracks{top:380px;left:90px;right:90px;bottom:50px;grid-template-columns:repeat(4,1fr);gap:22px}
+.s-lv .tcol{padding:26px 26px;gap:14px}
+.s-lv .tk{align-self:flex-start;font:700 28px/1 var(--f-body);color:#fff;background:var(--acc,var(--olive));border-radius:999px;padding:11px 20px;white-space:nowrap}
+.s-lv .tcol .tn{font-size:58px}
+.s-lv .tcol .th{font-size:28px;word-break:keep-all}
+.s-lv .tcol .vbtn,.s-lv .tcol .btn{font-size:22px;padding:12px 16px}
 </style>
 
 <div id="viewport"><div id="stage"></div></div>
@@ -496,7 +504,7 @@ const KUPDEF = {
   "줄넘기 · 미트":{rank:3, music:"club", fs:"리듬+줄넘기 · 음악줄넘기 1분 · 미트", sub:"신나는 음악과 함께 · 마지막 운동", tracks:[
     {n:"리듬트레이닝 + 줄넘기", s:"리듬줄넘기", h:"리듬트레이닝으로 박자 익히고\n음악에 맞춰 줄넘기", v:["rhythm2"], p:"m_pair_red"},
     {n:"음악줄넘기 1분", s:"음악줄넘기", h:"1분 동안 멈추지 않고!\n걸려도 바로 다시 시작", v:[], c:["rope"], p:"m_pair_red"},
-    {n:"미트발차기", s:"미트", h:"미트를 잘 보고 정확하게 팡!\n미트 잡아 준 친구에게 '고마워!'", v:["kick_front","kick_round"], p:"m_kick_pair"}]}
+    {n:"미트발차기", s:"미트", h:"미트를 잘 보고 정확하게 팡!\n미트 잡아 준 친구에게 '고마워!'", v:["mitt"], p:"m_kick_pair"}]}   /* v3: 미트발차기 영상을 관장님이 주신 영상으로 */
 };
 const WEEKEND = {sat:"부모님과\n행복한 주말 보내세요", weekend:true, text:"이번 주도 열심히 수련한 우리 친구들, 부모님께 \"감사합니다!\" 인사하고 푹 쉬어요!", img:"m_bow"};
 const BALPYO = {sat:"품태권도\n발표회", text:"우리 아이들의 성장과 도전이 빛나는 무대! 시간과 장소는 밴드 공지를 확인해 주세요.", img:"h_balpyo"};
@@ -617,7 +625,8 @@ const VIDEOS = {
   koryo_m:{label:"음악품새 고려 (좌우반전)", short:"고려 영상", parts:1},   /* v16: 거울처럼 따라 하게 좌우반전 */
   kumgang_m:{label:"음악품새 금강 (좌우반전)", short:"금강 영상", parts:1},   /* v16: 관장님이 주신 음악품새 금강 영상 · 좌우반전 */
   camp_hl:{label:"1박2일 하이라이트", short:"1박2일 하이라이트", parts:2},   /* v17: 11월 9일 전달사항 */
-  target_kick:{label:"음악타겟발차기", short:"음악타겟발차기", yt:"5gW5fJvE6MY"}   /* v18: 품태권도 채널 */
+  target_kick:{label:"음악타겟발차기", short:"음악타겟발차기", yt:"5gW5fJvE6MY"},   /* v18: 품태권도 채널 */
+  mitt:{label:"미트발차기", short:"미트발차기", parts:1}   /* 12월 v3: 관장님이 주신 미트발차기 영상 (Z:\배사범\영상자료\lv_0_20261113152143.mp4) · 초등부 준비운동 + 2품 이상 미트발차기 */
 };
 /* 우리 홈페이지(github.io)인지: 홈페이지는 유튜브·구글 드라이브로, 아티팩트는 같이 올린 영상 파일 → 없으면 유튜브를 화면 안에서 재생 */
 const EMBED = /github\.io$/.test(location.hostname) || /[?&]embed=1/.test(location.search);
@@ -627,7 +636,7 @@ const DEFAULT_VIDEOS = {
   "기본발차기":["kick_front","kick_round","kick_side","kick_back","kick_hook"],
   "앞차기":["kick_front"],
   "이달의 품새":["poom4","poom6","poom4_parts","poom6_parts"],
-  "준비운동": GROUP==="yu" ? ["warmup","warm_basic","warm_gym","warm_shark"] : ["rhythm2","warmup","warm_basic","warm_gym","warm_shark"],   /* v13: 새 리듬트레이닝 영상 다시 */
+  "준비운동": GROUP==="yu" ? ["warmup","warm_basic","warm_gym","warm_shark"] : ["rhythm2","mitt","warmup","warm_basic","warm_gym","warm_shark"],   /* v13: 새 리듬트레이닝 영상 다시 · 12월 v3: 미트발차기 영상 추가 */
   "시청각준비운동":["av_run","av_thief","av_dino","av_monkey","warm_shark","warm_gym","warm_basic"],
   "바른체형교정":["stretchboard"],
   "폼롤러스트레칭":["foamroller"],
@@ -958,15 +967,15 @@ function buildDeck(d){
         <div class="title">오늘의 <span>급별 수련</span></div>
         <div class="mtx lvrows" style="grid-template-columns:250px repeat(${ks.length},1fr);grid-template-rows:96px repeat(${LV.length},1fr)"><div class="ml"></div>${ks.map((x,r)=>`<div class="mc">${r+1}. ${esc(x.n)}</div>`).join("")}
         ${LV.map((l,j)=>`<div class="ml"><span class="lv lv${j}">${l}</span></div>${ks.map(x=>`<div>${esc(KUPDEF[x.n].tracks[j].n)}</div>`).join("")}`).join("")}</div>`});
-      LV.forEach((l,j)=>ks.forEach((x,r)=>{ const K=KUPDEF[x.n], t=K.tracks[j], xi=allItems.indexOf(x);
-        const how=String(t.h).split("\n").map((h,q)=>`<li><b>${q+1}</b><span>${esc(h)}</span></li>`).join("");
-        S.push({sid:`i${xi}_${j}`, label:`${l} · ${t.n}`, music:K.music||"bgm", cls:"s-act", html:`${deco}<div class="halo"></div>${brand}
-          <div class="kicker"><span class="lv lv${j}">${l} ${r+1}/${ks.length}</span><span class="chip">${esc(x.n)}</span>${K.music==="club"?`<span class="chip red">♪ 클럽 음악</span>`:""}</div>
-          <h2 class="${t.n.length>8?"xlong":t.n.length>6?"long":""}">${esc(t.n)}</h2>
-          <ul class="how">${how}</ul>
-          <div class="acts2">${cueButtons(t.c||[])}${vidButtons((t.v||[]).filter(v=>VIDEOS[v]))}</div>
-          <img class="photo" src="assets/${t.p||GROUP_PHOTO["기타"]}.webp" alt="${esc(t.n)} 동작의 모델 수련생">`});
-      }));
+      /* v3 (관장님 2026-12-02): 급마다 한 페이지 안에 네 종목이 모두 (유급자 → 1품 → 2품 이상) */
+      LV.forEach((l,j)=>{
+        S.push({sid:`lv${j}`, label:`${l} 수련`, music:"bgm", cls:"s-act s-trk s-lv", html:`${deco}<div class="halo"></div>${brand}
+          <div class="kicker"><span class="lv lv${j}">${l}</span><span class="chip">급별 수련 ${j+1}/${LV.length}</span></div>
+          <h2>${l} 수련</h2>
+          <div class="tracks">${ks.map((x,r)=>{ const t=KUPDEF[x.n].tracks[j];
+            return `<div class="tcol"><span class="tk">${r+1} · ${esc(x.n)}</span><div class="tn">${esc(t.n)}</div><div class="th">${esc(t.h)}</div>
+            <div class="tb">${cueButtons(t.c||[])}${vidButtons((t.v||[]).filter(v=>VIDEOS[v]))}</div></div>`}).join("")}</div>`});
+      });
       return;
     }
     const a=ACT[it.n]||{}, vids=videosOf(it), photo=a.photo||GROUP_PHOTO[it.g]||"m_pair_red";
